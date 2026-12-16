@@ -1,0 +1,682 @@
+#usda 1.0
+(
+    customLayerData = {
+        dictionary cameraSettings = {
+            dictionary Front = {
+                double3 position = (0, 0, 0)
+                double radius = 5
+                double3 target = (-8.881784197001252e-16, -1.1102230246251565e-15, 2.220446049250313e-15)
+            }
+            dictionary Perspective = {
+                double3 position = (-0.5257117358255264, 1.408603367008454, 1.1693002655300635)
+                double3 target = (56.349735376577016, -78.37735201236646, -65.19863169323818)
+            }
+            dictionary Right = {
+                double3 position = (0, 0, -11.036801114468414)
+                double radius = 5
+                double3 target = (0, 0, -11.036801114468414)
+            }
+            dictionary Top = {
+                double3 position = (0, 0, 0)
+                double radius = 5
+            }
+            string boundCamera = "/OmniverseKit_Persp"
+        }
+        dictionary metricsAssembler = {
+            dictionary "/world/Container_A04_71x56x38cm_PR_V_NVD_01" = {
+            }
+            dictionary "/world/Container_B13_40x30x27cm_PR_V_NVD_01" = {
+            }
+            dictionary "/world/Container_B18_40x30x40cm_PR_V_NVD_01" = {
+            }
+            dictionary "/world/Container_J01_126x120x133cm_PR_V_NVD_01" = {
+            }
+            dictionary "/world/P_Glassware_Short" = {
+            }
+            dictionary "/world/Tote_A02_82x60x51cm_PR_V_NVD_01" = {
+            }
+            dictionary "/world/Tote_A04_80x60x22cm_PR_V_NVD_01" = {
+            }
+            dictionary "/world/WorkStationCart_A01_01" = {
+            }
+            dictionary "/world/bin/Tote_B09_60x40x15cm_PR_V_NVD_01" = {
+            }
+            dictionary "/world/rubiks_cube" = {
+            }
+            int version = 1
+        }
+        dictionary omni_layer = {
+            string authoring_layer = "./colored_blocks.usda"
+            dictionary locked = {
+            }
+            dictionary muteness = {
+            }
+        }
+        dictionary renderSettings = {
+        }
+    }
+    defaultPrim = "world"
+    endTimeCode = 0
+    kilogramsPerUnit = 1
+    metersPerUnit = 1
+    startTimeCode = -1
+    upAxis = "Z"
+)
+
+def Xform "world"
+{
+    quatf xformOp:orient = (1, 0, 0, 0)
+    float3 xformOp:scale = (1, 1, 1)
+    double3 xformOp:translate = (0, 0, 0)
+    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+    def Scope "Looks"
+    {
+
+        def Material "NumMat1"
+        {
+            token outputs:surface.connect = </world/Looks/NumMat1/Shader.outputs:surface>
+
+            def Shader "Shader"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor.connect = </world/Looks/NumMat1/Tex.outputs:rgb>
+                float inputs:metallic = 0
+                float inputs:roughness = 0.65
+                token outputs:surface
+            }
+
+            def Shader "Tex"
+            {
+                uniform token info:id = "UsdUVTexture"
+                asset inputs:file = @../objects/numblock/textures/basic_block_red1_BaseColor.png@
+                float2 inputs:st.connect = </world/Looks/NumMat1/Pv.outputs:result>
+                token inputs:wrapS = "repeat"
+                token inputs:wrapT = "repeat"
+                float3 outputs:rgb
+            }
+
+            def Shader "Pv"
+            {
+                uniform token info:id = "UsdPrimvarReader_float2"
+                token inputs:varname = "st"
+                float2 outputs:result
+            }
+        }
+
+        def Material "NumMat2"
+        {
+            token outputs:surface.connect = </world/Looks/NumMat2/Shader.outputs:surface>
+
+            def Shader "Shader"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor.connect = </world/Looks/NumMat2/Tex.outputs:rgb>
+                float inputs:metallic = 0
+                float inputs:roughness = 0.65
+                token outputs:surface
+            }
+
+            def Shader "Tex"
+            {
+                uniform token info:id = "UsdUVTexture"
+                asset inputs:file = @../objects/numblock/textures/basic_block_blue1_BaseColor.png@
+                float2 inputs:st.connect = </world/Looks/NumMat2/Pv.outputs:result>
+                token inputs:wrapS = "repeat"
+                token inputs:wrapT = "repeat"
+                float3 outputs:rgb
+            }
+
+            def Shader "Pv"
+            {
+                uniform token info:id = "UsdPrimvarReader_float2"
+                token inputs:varname = "st"
+                float2 outputs:result
+            }
+        }
+
+        def Material "NumMat3"
+        {
+            token outputs:surface.connect = </world/Looks/NumMat3/Shader.outputs:surface>
+
+            def Shader "Shader"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor.connect = </world/Looks/NumMat3/Tex.outputs:rgb>
+                float inputs:metallic = 0
+                float inputs:roughness = 0.65
+                token outputs:surface
+            }
+
+            def Shader "Tex"
+            {
+                uniform token info:id = "UsdUVTexture"
+                asset inputs:file = @../objects/numblock/textures/basic_block_green1_BaseColor.png@
+                float2 inputs:st.connect = </world/Looks/NumMat3/Pv.outputs:result>
+                token inputs:wrapS = "repeat"
+                token inputs:wrapT = "repeat"
+                float3 outputs:rgb
+            }
+
+            def Shader "Pv"
+            {
+                uniform token info:id = "UsdPrimvarReader_float2"
+                token inputs:varname = "st"
+                float2 outputs:result
+            }
+        }
+
+        def Material "NumMat4"
+        {
+            token outputs:surface.connect = </world/Looks/NumMat4/Shader.outputs:surface>
+
+            def Shader "Shader"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor.connect = </world/Looks/NumMat4/Tex.outputs:rgb>
+                float inputs:metallic = 0
+                float inputs:roughness = 0.65
+                token outputs:surface
+            }
+
+            def Shader "Tex"
+            {
+                uniform token info:id = "UsdUVTexture"
+                asset inputs:file = @../objects/numblock/textures/basic_block_yellow_BaseColor.png@
+                float2 inputs:st.connect = </world/Looks/NumMat4/Pv.outputs:result>
+                token inputs:wrapS = "repeat"
+                token inputs:wrapT = "repeat"
+                float3 outputs:rgb
+            }
+
+            def Shader "Pv"
+            {
+                uniform token info:id = "UsdPrimvarReader_float2"
+                token inputs:varname = "st"
+                float2 outputs:result
+            }
+        }
+
+        def Material "Oak"
+        {
+            token outputs:mdl:displacement.connect = </world/Looks/Oak/Shader.outputs:out>
+            token outputs:mdl:surface.connect = </world/Looks/Oak/Shader.outputs:out>
+            token outputs:mdl:volume.connect = </world/Looks/Oak/Shader.outputs:out>
+
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @../materials/Base/Wood/Oak.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "Oak"
+                bool inputs:project_uvw = 1 (
+                    customData = {
+                        bool default = 0
+                    }
+                    displayGroup = "UV"
+                    displayName = "Enable Project UVW Coordinates"
+                    doc = "When enabled, UV coordinates will be generated by projecting them from a coordinate system"
+                    hidden = false
+                )
+                bool inputs:world_or_object = 0 (
+                    customData = {
+                        bool default = 0
+                    }
+                    displayGroup = "UV"
+                    displayName = "Enable World Space"
+                    doc = "When enabled, uses world space for projection, otherwise object space is used"
+                    hidden = false
+                )
+                token outputs:out (
+                    renderType = "material"
+                )
+            }
+        }
+
+        def Material "RustedMetal"
+        {
+            token outputs:mdl:displacement.connect = </world/Looks/RustedMetal/Shader.outputs:out>
+            token outputs:mdl:surface.connect = </world/Looks/RustedMetal/Shader.outputs:out>
+            token outputs:mdl:volume.connect = </world/Looks/RustedMetal/Shader.outputs:out>
+
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @../materials/Base/Metals/RustedMetal.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "RustedMetal"
+                bool inputs:project_uvw = 1 (
+                    customData = {
+                        bool default = 0
+                    }
+                    displayGroup = "UV"
+                    displayName = "Enable Project UVW Coordinates"
+                    doc = "When enabled, UV coordinates will be generated by projecting them from a coordinate system"
+                    hidden = false
+                )
+                bool inputs:world_or_object = 0 (
+                    customData = {
+                        bool default = 0
+                    }
+                    displayGroup = "UV"
+                    displayName = "Enable World Space"
+                    doc = "When enabled, uses world space for projection, otherwise object space is used"
+                    hidden = false
+                )
+                token outputs:out (
+                    renderType = "material"
+                )
+            }
+        }
+
+        def Material "Plastic_ABS"
+        {
+            token outputs:mdl:displacement.connect = </world/Looks/Plastic_ABS/Shader.outputs:out>
+            token outputs:mdl:surface.connect = </world/Looks/Plastic_ABS/Shader.outputs:out>
+            token outputs:mdl:volume.connect = </world/Looks/Plastic_ABS/Shader.outputs:out>
+
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @../materials/Base/Plastics/Plastic_ABS.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "Plastic_ABS"
+                bool inputs:project_uvw = 1 (
+                    customData = {
+                        bool default = 0
+                    }
+                    displayGroup = "UV"
+                    displayName = "Enable Project UVW Coordinates"
+                    doc = "When enabled, UV coordinates will be generated by projecting them from a coordinate system"
+                    hidden = false
+                )
+                bool inputs:world_or_object = 0 (
+                    customData = {
+                        bool default = 0
+                    }
+                    displayGroup = "UV"
+                    displayName = "Enable World Space"
+                    doc = "When enabled, uses world space for projection, otherwise object space is used"
+                    hidden = false
+                )
+                token outputs:out (
+                    renderType = "material"
+                )
+            }
+        }
+
+        def Material "plastic_blue"
+        {
+            token outputs:mdl:displacement.connect = </world/Looks/plastic_blue/Shader.outputs:out>
+            token outputs:mdl:surface.connect = </world/Looks/plastic_blue/Shader.outputs:out>
+            token outputs:mdl:volume.connect = </world/Looks/plastic_blue/Shader.outputs:out>
+
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @../materials/2023_1/vMaterials_2/Plastic/Plastic_Thick_Translucent.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "plastic_blue"
+                token outputs:out (
+                    renderType = "material"
+                )
+            }
+        }
+
+        def Material "plastic_sky_blue"
+        {
+            token outputs:mdl:displacement.connect = </world/Looks/plastic_sky_blue/Shader.outputs:out>
+            token outputs:mdl:surface.connect = </world/Looks/plastic_sky_blue/Shader.outputs:out>
+            token outputs:mdl:volume.connect = </world/Looks/plastic_sky_blue/Shader.outputs:out>
+
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @../materials/2023_1/vMaterials_2/Plastic/Plastic_Thick_Translucent.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "plastic_sky_blue"
+                token outputs:out (
+                    renderType = "material"
+                )
+            }
+        }
+
+        def Material "plastic_light_blue"
+        {
+            token outputs:mdl:displacement.connect = </world/Looks/plastic_light_blue/Shader.outputs:out>
+            token outputs:mdl:surface.connect = </world/Looks/plastic_light_blue/Shader.outputs:out>
+            token outputs:mdl:volume.connect = </world/Looks/plastic_light_blue/Shader.outputs:out>
+
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @../materials/2023_1/vMaterials_2/Plastic/Plastic_Thick_Translucent.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "plastic_light_blue"
+                token outputs:out (
+                    renderType = "material"
+                )
+            }
+        }
+
+        def Material "plastic_sky_blue_01"
+        {
+            token outputs:mdl:displacement.connect = </world/Looks/plastic_sky_blue_01/Shader.outputs:out>
+            token outputs:mdl:surface.connect = </world/Looks/plastic_sky_blue_01/Shader.outputs:out>
+            token outputs:mdl:volume.connect = </world/Looks/plastic_sky_blue_01/Shader.outputs:out>
+
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @../materials/2023_1/vMaterials_2/Plastic/Plastic_Thick_Translucent_Flakes.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "plastic_sky_blue"
+                token outputs:out (
+                    renderType = "material"
+                )
+            }
+        }
+
+        def Material "Plastic_Clear"
+        {
+            token outputs:mdl:displacement.connect = </world/Looks/Plastic_Clear/Shader.outputs:out>
+            token outputs:mdl:surface.connect = </world/Looks/Plastic_Clear/Shader.outputs:out>
+            token outputs:mdl:volume.connect = </world/Looks/Plastic_Clear/Shader.outputs:out>
+
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @../materials/2023_1/Base/Plastics/Plastic_Clear.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "Plastic_Clear"
+                token outputs:out (
+                    renderType = "material"
+                )
+            }
+        }
+
+        def Material "plastic_white"
+        {
+            token outputs:mdl:displacement.connect = </world/Looks/plastic_white/Shader.outputs:out>
+            token outputs:mdl:surface.connect = </world/Looks/plastic_white/Shader.outputs:out>
+            token outputs:mdl:volume.connect = </world/Looks/plastic_white/Shader.outputs:out>
+
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @../materials/2023_1/vMaterials_2/Plastic/Plastic_Thick_Translucent.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "plastic_white"
+                token outputs:out (
+                    renderType = "material"
+                )
+            }
+        }
+
+        def Material "plastic_white_01"
+        {
+            token outputs:mdl:displacement.connect = </world/Looks/plastic_white_01/Shader.outputs:out>
+            token outputs:mdl:surface.connect = </world/Looks/plastic_white_01/Shader.outputs:out>
+            token outputs:mdl:volume.connect = </world/Looks/plastic_white_01/Shader.outputs:out>
+
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @../materials/2023_1/vMaterials_2/Plastic/Plastic_Thick_Translucent_Flakes.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "plastic_white"
+                token outputs:out (
+                    renderType = "material"
+                )
+            }
+        }
+
+        def Material "Plastic"
+        {
+            token outputs:mdl:displacement.connect = </world/Looks/Plastic/Shader.outputs:out>
+            token outputs:mdl:surface.connect = </world/Looks/Plastic/Shader.outputs:out>
+            token outputs:mdl:volume.connect = </world/Looks/Plastic/Shader.outputs:out>
+
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @../materials/2023_1/Base/Plastics/Plastic.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "Plastic"
+                token outputs:out (
+                    renderType = "material"
+                )
+            }
+        }
+
+        def Material "plastic_light_gray"
+        {
+            token outputs:mdl:displacement.connect = </world/Looks/plastic_light_gray/Shader.outputs:out>
+            token outputs:mdl:surface.connect = </world/Looks/plastic_light_gray/Shader.outputs:out>
+            token outputs:mdl:volume.connect = </world/Looks/plastic_light_gray/Shader.outputs:out>
+
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @../materials/2023_1/vMaterials_2/Plastic/Plastic_Thick_Translucent_Flakes.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "plastic_light_gray"
+                token outputs:out (
+                    renderType = "material"
+                )
+            }
+        }
+
+        def Material "plastic_white_02"
+        {
+            token outputs:mdl:displacement.connect = </world/Looks/plastic_white_02/Shader.outputs:out>
+            token outputs:mdl:surface.connect = </world/Looks/plastic_white_02/Shader.outputs:out>
+            token outputs:mdl:volume.connect = </world/Looks/plastic_white_02/Shader.outputs:out>
+
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @../materials/2023_1/vMaterials_2/Plastic/Plastic_Thick_Translucent.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "plastic_white"
+                token outputs:out (
+                    renderType = "material"
+                )
+            }
+        }
+
+        def Material "Black_Matte"
+        {
+            token outputs:mdl:displacement.connect = </world/Looks/Black_Matte/Shader.outputs:out>
+            token outputs:mdl:surface.connect = </world/Looks/Black_Matte/Shader.outputs:out>
+            token outputs:mdl:volume.connect = </world/Looks/Black_Matte/Shader.outputs:out>
+
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @../materials/2023_1/vMaterials_2/Paint/Carpaint/Carpaint_Solid.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "Black_Matte"
+                token outputs:out (
+                    renderType = "material"
+                )
+            }
+        }
+    }
+
+    def Material "PhysicsMaterial" (
+        prepend apiSchemas = ["PhysicsMaterialAPI", "PhysxMaterialAPI"]
+    )
+    {
+        float physics:dynamicFriction = 2
+        float physics:staticFriction = 2
+        uniform token physxMaterial:frictionCombineMode = "max"
+    }
+
+    def "table" (
+        prepend payload = @../fixtures/table_oak.usd@
+    )
+    {
+        vector3f physics:angularVelocity = (-0.0016218575, 0.0023591036, 0.00007184315)
+        vector3f physics:velocity = (0.000026633465, 0.000018554168, -0.0000012628734)
+        quatf xformOp:orient = (1, -6.443819e-7, 6.376373e-7, 0.00000234526)
+        float3 xformOp:scale = (1, 1, 1)
+        double3 xformOp:translate = (0.5471952557563782, -0.00005710670302505605, -0.3470016121864319)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+    }
+
+    def "franka_table" (
+        prepend payload = @../fixtures/franka_table.usd@
+    )
+    {
+        quatd xformOp:orient = (6.123233995736766e-17, 0, 0, 1)
+        double3 xformOp:translate = (-0.087, 0, 0)
+    }
+
+    def "blue_block" (
+        prepend payload = @../objects/numblock/blue_block.usd@
+    )
+    {
+        vector3f physics:angularVelocity = (-0.014559383, 0.04201786, 9.154721e-7)
+        vector3f physics:velocity = (0.000051556926, 0.000034172732, -0.000017814338)
+        quatf xformOp:orient = (1, 0.0000018356787, -0.0000025344862, -3.6186512e-7)
+        double3 xformOp:scale = (1, 1, 1)
+        double3 xformOp:translate = (0.4601268470287323, 1.1039082892239094e-7, 0.026294255629181862)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+        over "Cube" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </world/Looks/NumMat2> (
+                bindMaterialAs = "strongerThanDescendants"
+            )
+        }
+    }
+
+    def "green_block" (
+        prepend payload = @../objects/numblock/green_block.usd@
+    )
+    {
+        vector3f physics:angularVelocity = (-0.01905534, 0.047305122, -0.00020564607)
+        vector3f physics:velocity = (0.000054815042, 0.000036708796, -0.000024285167)
+        quatf xformOp:orient = (1, 0.000001869403, -0.0000026922648, 8.030081e-7)
+        double3 xformOp:scale = (1, 1, 1)
+        double3 xformOp:translate = (0.36935505270957947, 0.18831472098827362, 0.02629413641989231)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+        over "Cube" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </world/Looks/NumMat3> (
+                bindMaterialAs = "strongerThanDescendants"
+            )
+        }
+    }
+
+    def "red_block" (
+        prepend payload = @../objects/numblock/red_block.usd@
+    )
+    {
+        vector3f physics:angularVelocity = (-0.012018038, 0.044363286, -0.000081856386)
+        vector3f physics:velocity = (0.000053999996, 0.000034953715, 0.000001013279)
+        quatf xformOp:orient = (1, 0.0000016951507, -0.0000026748025, 2.197256e-7)
+        double3 xformOp:scale = (1, 1, 1)
+        double3 xformOp:translate = (0.371458500623703, -0.1741129755973816, 0.02629457786679268)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+        over "Cube" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </world/Looks/NumMat1> (
+                bindMaterialAs = "strongerThanDescendants"
+            )
+        }
+    }
+
+    def "yellow_block" (
+        prepend payload = @../objects/numblock/yellow_block.usd@
+    )
+    {
+        vector3f physics:angularVelocity = (-0.015288872, 0.047294647, -0.00040559334)
+        vector3f physics:velocity = (0.00005492939, 0.00003470353, -0.000026836991)
+        quatf xformOp:orient = (1, 0.0000018910245, -0.00000271512, -0.00000287095)
+        double3 xformOp:scale = (1, 1, 1)
+        double3 xformOp:translate = (0.4753357470035553, 0.11556775867938995, 0.02629409171640873)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+        over "Cube" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </world/Looks/NumMat4> (
+                bindMaterialAs = "strongerThanDescendants"
+            )
+        }
+    }
+
+
+    def Mesh "spot_left" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        int[] faceVertexCounts = [4, 4, 4, 4, 4, 4]
+        int[] faceVertexIndices = [0, 1, 2, 3, 4, 7, 6, 5, 0, 4, 5, 1, 1, 5, 6, 2, 2, 6, 7, 3, 3, 7, 4, 0]
+        point3f[] points = [(-0.5, -0.5, -0.5), (0.5, -0.5, -0.5), (0.5, 0.5, -0.5), (-0.5, 0.5, -0.5), (-0.5, -0.5, 0.5), (0.5, -0.5, 0.5), (0.5, 0.5, 0.5), (-0.5, 0.5, 0.5)]
+        uniform token subdivisionScheme = "none"
+        color3f[] primvars:displayColor = [(0.55, 0.55, 0.57)]
+        quatf xformOp:orient = (1, 0, 0, 0)
+        double3 xformOp:scale = (0.08, 0.08, 0.0015)
+        double3 xformOp:translate = (0.62, -0.15, 0.0028)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+    }
+
+    def Mesh "spot_mid" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        int[] faceVertexCounts = [4, 4, 4, 4, 4, 4]
+        int[] faceVertexIndices = [0, 1, 2, 3, 4, 7, 6, 5, 0, 4, 5, 1, 1, 5, 6, 2, 2, 6, 7, 3, 3, 7, 4, 0]
+        point3f[] points = [(-0.5, -0.5, -0.5), (0.5, -0.5, -0.5), (0.5, 0.5, -0.5), (-0.5, 0.5, -0.5), (-0.5, -0.5, 0.5), (0.5, -0.5, 0.5), (0.5, 0.5, 0.5), (-0.5, 0.5, 0.5)]
+        uniform token subdivisionScheme = "none"
+        color3f[] primvars:displayColor = [(0.55, 0.55, 0.57)]
+        quatf xformOp:orient = (1, 0, 0, 0)
+        double3 xformOp:scale = (0.08, 0.08, 0.0015)
+        double3 xformOp:translate = (0.62, 0.0, 0.0028)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+    }
+
+    def Mesh "spot_right" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        int[] faceVertexCounts = [4, 4, 4, 4, 4, 4]
+        int[] faceVertexIndices = [0, 1, 2, 3, 4, 7, 6, 5, 0, 4, 5, 1, 1, 5, 6, 2, 2, 6, 7, 3, 3, 7, 4, 0]
+        point3f[] points = [(-0.5, -0.5, -0.5), (0.5, -0.5, -0.5), (0.5, 0.5, -0.5), (-0.5, 0.5, -0.5), (-0.5, -0.5, 0.5), (0.5, -0.5, 0.5), (0.5, 0.5, 0.5), (-0.5, 0.5, 0.5)]
+        uniform token subdivisionScheme = "none"
+        color3f[] primvars:displayColor = [(0.55, 0.55, 0.57)]
+        quatf xformOp:orient = (1, 0, 0, 0)
+        double3 xformOp:scale = (0.08, 0.08, 0.0015)
+        double3 xformOp:translate = (0.62, 0.15, 0.0028)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+    }
+
+    def Xform "GroundPlane"
+    {
+        token visibility = "invisible"
+        quatf xformOp:orient = (1, 0, 0, 0)
+        float3 xformOp:scale = (1, 1, 1)
+        double3 xformOp:translate = (0, 0, -0.697)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+        def Mesh "CollisionMesh"
+        {
+            uniform bool doubleSided = 0
+            int[] faceVertexCounts = [4]
+            int[] faceVertexIndices = [0, 1, 2, 3]
+            normal3f[] normals = [(0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1)]
+            point3f[] points = [(-25, -25, 0), (25, -25, 0), (25, 25, 0), (-25, 25, 0)]
+            color3f[] primvars:displayColor = [(0.5, 0.5, 0.5)]
+            texCoord2f[] primvars:st = [(0, 0), (1, 0), (1, 1), (0, 1)] (
+                interpolation = "varying"
+            )
+        }
+
+        def Plane "CollisionPlane" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            uniform token purpose = "guide"
+        }
+    }
+}
+
