@@ -5,9 +5,36 @@ identical-looking objects. Each subtask is expressed as **color cues painted on 
 images** together with a short sentence that names only those colors.
 The policy weights and the simulator scene are never changed.
 
-![ChromaBind overview](docs/fig7_overview.png)
+## Motivation: the policy already understands color
+
+A frozen VLA policy fails at "put block 1 on the right spot" among identical blocks. The usual
+diagnosis is that the instruction is unclear. In fact, the instruction is clear but the policy
+does not **bind** the word to the right object. Color is the exception.
+
+<p align="center"><img src="docs/fig1_seen_not_bound.png" width="560" alt="Seen but not bound"></p>
+
+Naming the block by its **digit** picks the correct block only **2–12%** of the time. Naming it by
+a **color** painted on it raises this to **49–90%**, with the same policy and no training.
+
+We traced where binding breaks by splitting it into three links, **perceive → bind → act**:
+
+- **Seen, but not bound.** Color, digit, pattern, texture and shape can all be decoded from a single
+  visual token. Only color is carried into action.
+- **A few heads do the binding.** Heads in layers 8–12 select the colored target and act as a
+  causal switch. Whether the cue is present matters, not how strong it is.
+- **Why color.** The video VAE compresses each 32×32-pixel cell into one token. Color survives as a
+  first-order cell statistic with a large, stable direction aligned with the color words.
+  Digits and patterns exist only *within* a cell and have no such direction.
+- **How it reaches the arm.** The bound decision drives the action mainly through the policy's
+  imagined future frames.
+
+**ChromaBind** uses this existing color understanding instead of retraining the policy.
+The model's own reasoner decides *which* block and *which* spot. Each decision is passed to the policy as a
+color cue on the image, named by its color word in the instruction.
 
 ## Method
+
+![ChromaBind overview](docs/fig7_overview.png)
 
 | Step | What happens |
 |---|---|
@@ -17,6 +44,9 @@ The policy weights and the simulator scene are never changed.
 | **Act** | The frozen policy gets the painted views and a sentence like *"Pick up the block with the purple ball and put it on the red spot"*, then executes a 32-step action chunk. |
 
 ## Results
+
+Without any weight update, final success rises from **at most 3.8%** (task sentence or plain-language
+steps) to **34.8–51.8%**.
 
 Cumulative stage success (%, higher is better) over 112 episodes per benchmark (7 seeds × 16 environments):
 
