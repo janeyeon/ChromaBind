@@ -171,20 +171,6 @@ The RoboLab framework is released under the [Apache License 2.0](./LICENSE).
 
 Third-party dependency licenses are listed in [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md).
 
-## Citation
-
-```bibtex
-@inproceedings{yang2026robolab,
-    author    = {Xuning Yang and Rishit Dagli and Alex Zook and Hugo Hadfield and Ankit Goyal and Stan Birchfield and Fabio Ramos and Jonathan Tremblay},
-    title     = {{RoboLab: A High-Fidelity Simulation Benchmark for Analysis of Task Generalist Policies}},
-    booktitle = {Proceedings of Robotics: Science and Systems},
-    year      = {2026},
-    address   = {Sydney, Australia},
-    month     = {July},
-    url       = {https://arxiv.org/abs/2604.09860}
-}
-```
-
 ## Contributing
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for acknowledgements, issues, and how to contribute.
